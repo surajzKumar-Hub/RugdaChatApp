@@ -1,0 +1,54 @@
+/android/
+├── build.gradle.kts                     # Top-level Gradle configuration & plugin declarations
+├── settings.gradle.kts                  # Project name & repository dependency resolutions
+├── gradle.properties                    # AndroidX, JVM memory allocation, Jetifier settings
+└── app/
+    ├── build.gradle.kts                 # Jetpack Compose, Firebase BOM, WebRTC, Gemini AI & CameraX dependencies
+    └── src/
+        └── main/
+            ├── AndroidManifest.xml      # Camera, Audio, Push Notification & Service declarations
+            ├── res/
+            │   ├── values/
+            │   │   ├── strings.xml      # App labels & notification channels
+            │   │   ├── colors.xml       # Color definitions (Soft Emerald Green #6FCF97 for sender bubbles)
+            │   │   └── themes.xml       # Material 3 NoActionBar launcher theme
+            │   └── xml/
+            │       ├── data_extraction_rules.xml
+            │       └── backup_rules.xml
+            └── java/com/rugda/chat/
+                ├── RugdaApplication.kt  # App initializer & high-priority notification channels
+                ├── MainActivity.kt      # Material 3 Compose host Activity
+                ├── data/
+                │   ├── model/
+                │   │   ├── User.kt      # User profile, online presence, & privacy settings
+                │   │   ├── Message.kt   # Message status, media attachments, translation, reactions
+                │   │   ├── Chat.kt      # Direct, group, and AI chat room data structures
+                │   │   └── CallState.kt # WebRTC audio/video call status model
+                │   ├── remote/
+                │   │   ├── FcmMessagingService.kt # Real Firebase Cloud Messaging push notifications
+                │   │   ├── WebRTCClient.kt        # Real-time WebRTC audio/video peer connection engine
+                │   │   └── GeminiApiService.kt    # Real Gemini 1.5 Flash & Pro AI client
+                │   └── repository/
+                │       ├── AuthRepository.kt      # Real Firebase Phone Auth & Firestore user presence
+                │       ├── ChatRepository.kt      # Firestore real-time message streams, storage & delete flags
+                │       └── GeminiRepository.kt    # AI replies, translation & chat transcript summaries
+                └── ui/
+                    ├── theme/
+                    │   ├── Color.kt     # Emerald Green (#6FCF97) sender bubble color tokens
+                    │   ├── Type.kt      # Material 3 typography definitions
+                    │   └── Theme.kt     # Light & Pure Black OLED theme provider
+                    ├── navigation/
+                    │   ├── Screen.kt    # Navigation route declarations
+                    │   └── NavGraph.kt  # Jetpack Compose navigation host
+                    ├── viewmodel/
+                    │   ├── AuthViewModel.kt
+                    │   ├── ChatViewModel.kt
+                    │   ├── AiViewModel.kt
+                    │   └── CallViewModel.kt
+                    └── screens/
+                        ├── AuthScreen.kt       # Phone OTP & Google authentication screen
+                        ├── ChatListScreen.kt   # Minimal top app bar, search, & category tabs
+                        ├── ChatDetailScreen.kt # E2E chat screen with Soft Emerald Green bubbles
+                        ├── AiAssistantScreen.kt# Gemini AI chat assistant screen
+                        ├── CallScreen.kt       # WebRTC video & voice call interface
+                        └── SettingsScreen.kt   # Central preferences page
